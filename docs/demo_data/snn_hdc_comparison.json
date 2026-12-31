@@ -1,0 +1,340 @@
+{
+  "generated_at": "2026-12-31T14:26:35+0300",
+  "n_devices": 50,
+  "datasets": [
+    "nbaiot10_full",
+    "medbiot32_mac",
+    "medbiot9",
+    "nbaiot30_dirichlet_a01"
+  ],
+  "normalization": "device_robust_asinh",
+  "wall_sec": 69.48,
+  "results": [
+    {
+      "model": "ann_fp32_ae",
+      "label": "FP32 AE (Ana)",
+      "attack_type": "none",
+      "attacker_ratio": 0.0,
+      "ram_bytes": 383879,
+      "wire_bytes": 2286.0,
+      "energy_nj": 68.3008,
+      "energy_ratio_vs_ann": 1.0,
+      "overall": {
+        "train_mse": 0.072814,
+        "dev_mse": 0.12844,
+        "test_benign_mse": 0.105803,
+        "fpr": 0.025071,
+        "tpr": 0.789486,
+        "auroc": 0.993415
+      },
+      "honest_accept_rate": 0.2403,
+      "attacker_reject_rate": null,
+      "by_dataset": {
+        "medbiot32_mac": {
+          "auroc": 0.999142,
+          "tpr": 0.738304
+        },
+        "medbiot9": {
+          "auroc": 0.965673,
+          "tpr": 0.936
+        },
+        "nbaiot10_full": {
+          "auroc": 0.989608,
+          "tpr": 0.881428
+        },
+        "nbaiot30_dirichlet_a01": {
+          "auroc": 0.991248,
+          "tpr": 0.784762
+        }
+      },
+      "wall_sec": 3.903
+    },
+    {
+      "model": "snn_lif_ae",
+      "label": "SNN (LIF T=6)",
+      "attack_type": "none",
+      "attacker_ratio": 0.0,
+      "ram_bytes": 383879,
+      "wire_bytes": 2286.0,
+      "energy_nj": 36.2546,
+      "energy_ratio_vs_ann": 0.5308,
+      "firing_rates": [
+        0.3264,
+        0.3074,
+        0.336,
+        0.223,
+        0.2075
+      ],
+      "mean_firing_rate": 0.2801,
+      "overall": {
+        "test_benign_mse": 0.09271,
+        "honest_test_mse": 0.09271,
+        "auroc": 0.99497,
+        "tpr": 0.80114,
+        "fpr": 0.02764
+      },
+      "honest_accept_rate": 0.1444,
+      "attacker_reject_rate": null,
+      "by_dataset": {
+        "medbiot32_mac": {
+          "auroc": 0.9991,
+          "tpr": 0.7349
+        },
+        "medbiot9": {
+          "auroc": 0.9661,
+          "tpr": 0.9486
+        },
+        "nbaiot10_full": {
+          "auroc": 0.9946,
+          "tpr": 0.8797
+        },
+        "nbaiot30_dirichlet_a01": {
+          "auroc": 1.0,
+          "tpr": 1.0
+        }
+      },
+      "wall_sec": 13.72
+    },
+    {
+      "model": "hdc_d2048_k1",
+      "label": "HDC (D=2048, K=1)",
+      "attack_type": "none",
+      "attacker_ratio": 0.0,
+      "ram_bytes": 21760,
+      "wire_bytes": 288.0,
+      "energy_nj": 4.9766,
+      "energy_mcu_fp32_nj": 149.2992,
+      "energy_ratio_vs_ann": 0.0729,
+      "overall": {
+        "test_benign_mse": 0.79277,
+        "honest_test_mse": 0.79277,
+        "auroc": 0.69726,
+        "tpr": 0.11208,
+        "fpr": 0.01929
+      },
+      "honest_accept_rate": 0.4411,
+      "attacker_reject_rate": null,
+      "by_dataset": {
+        "medbiot32_mac": {
+          "auroc": 0.7147,
+          "tpr": 0.0504
+        },
+        "medbiot9": {
+          "auroc": 0.7669,
+          "tpr": 0.4779
+        },
+        "nbaiot10_full": {
+          "auroc": 0.5925,
+          "tpr": 0.1414
+        },
+        "nbaiot30_dirichlet_a01": {
+          "auroc": 0.7439,
+          "tpr": 0.0619
+        }
+      },
+      "wall_sec": 7.63
+    },
+    {
+      "model": "hdc_d2048_k4",
+      "label": "HDC (D=2048, K=4)",
+      "attack_type": "none",
+      "attacker_ratio": 0.0,
+      "ram_bytes": 22528,
+      "wire_bytes": 1056.0,
+      "energy_nj": 5.161,
+      "energy_mcu_fp32_nj": 154.8288,
+      "energy_ratio_vs_ann": 0.0756,
+      "overall": {
+        "test_benign_mse": 0.16759,
+        "honest_test_mse": 0.16759,
+        "auroc": 0.9412,
+        "tpr": 0.24898,
+        "fpr": 0.023
+      },
+      "honest_accept_rate": 0.1289,
+      "attacker_reject_rate": null,
+      "by_dataset": {
+        "medbiot32_mac": {
+          "auroc": 0.9875,
+          "tpr": 0.0938
+        },
+        "medbiot9": {
+          "auroc": 0.789,
+          "tpr": 0.5921
+        },
+        "nbaiot10_full": {
+          "auroc": 0.8684,
+          "tpr": 0.5489
+        },
+        "nbaiot30_dirichlet_a01": {
+          "auroc": 0.9439,
+          "tpr": 0.3333
+        }
+      },
+      "wall_sec": 8.45
+    },
+    {
+      "model": "ann_fp32_ae",
+      "label": "FP32 AE (Ana)",
+      "attack_type": "sign_flip",
+      "attacker_ratio": 0.3,
+      "ram_bytes": 383879,
+      "wire_bytes": 2286.0,
+      "energy_nj": 68.3008,
+      "energy_ratio_vs_ann": 1.0,
+      "overall": {
+        "train_mse": 0.072739,
+        "dev_mse": 0.128696,
+        "test_benign_mse": 0.105322,
+        "fpr": 0.0255,
+        "tpr": 0.789486,
+        "auroc": 0.993435
+      },
+      "honest_accept_rate": 0.2494,
+      "attacker_reject_rate": 0.8615,
+      "by_dataset": {
+        "medbiot32_mac": {
+          "auroc": 0.999142,
+          "tpr": 0.738304
+        },
+        "medbiot9": {
+          "auroc": 0.965712,
+          "tpr": 0.936571
+        },
+        "nbaiot10_full": {
+          "auroc": 0.989708,
+          "tpr": 0.881428
+        },
+        "nbaiot30_dirichlet_a01": {
+          "auroc": 0.99118,
+          "tpr": 0.78381
+        }
+      },
+      "wall_sec": 3.94
+    },
+    {
+      "model": "snn_lif_ae",
+      "label": "SNN (LIF T=6)",
+      "attack_type": "sign_flip",
+      "attacker_ratio": 0.3,
+      "ram_bytes": 383879,
+      "wire_bytes": 2286.0,
+      "energy_nj": 36.2511,
+      "energy_ratio_vs_ann": 0.5308,
+      "firing_rates": [
+        0.3265,
+        0.3072,
+        0.3364,
+        0.2228,
+        0.2074
+      ],
+      "mean_firing_rate": 0.2801,
+      "overall": {
+        "test_benign_mse": 0.09271,
+        "honest_test_mse": 0.10371,
+        "auroc": 0.995,
+        "tpr": 0.80051,
+        "fpr": 0.02679
+      },
+      "honest_accept_rate": 0.1403,
+      "attacker_reject_rate": 0.9662,
+      "by_dataset": {
+        "medbiot32_mac": {
+          "auroc": 0.9991,
+          "tpr": 0.7351
+        },
+        "medbiot9": {
+          "auroc": 0.966,
+          "tpr": 0.9406
+        },
+        "nbaiot10_full": {
+          "auroc": 0.9948,
+          "tpr": 0.88
+        },
+        "nbaiot30_dirichlet_a01": {
+          "auroc": 1.0,
+          "tpr": 1.0
+        }
+      },
+      "wall_sec": 13.41
+    },
+    {
+      "model": "hdc_d2048_k1",
+      "label": "HDC (D=2048, K=1)",
+      "attack_type": "sign_flip",
+      "attacker_ratio": 0.3,
+      "ram_bytes": 21760,
+      "wire_bytes": 288.0,
+      "energy_nj": 4.9766,
+      "energy_mcu_fp32_nj": 149.2992,
+      "energy_ratio_vs_ann": 0.0729,
+      "overall": {
+        "test_benign_mse": 0.79277,
+        "honest_test_mse": 0.78321,
+        "auroc": 0.69726,
+        "tpr": 0.11208,
+        "fpr": 0.01929
+      },
+      "honest_accept_rate": 0.4544,
+      "attacker_reject_rate": 0.829,
+      "by_dataset": {
+        "medbiot32_mac": {
+          "auroc": 0.7147,
+          "tpr": 0.0504
+        },
+        "medbiot9": {
+          "auroc": 0.7669,
+          "tpr": 0.4779
+        },
+        "nbaiot10_full": {
+          "auroc": 0.5925,
+          "tpr": 0.1414
+        },
+        "nbaiot30_dirichlet_a01": {
+          "auroc": 0.7439,
+          "tpr": 0.0619
+        }
+      },
+      "wall_sec": 7.57
+    },
+    {
+      "model": "hdc_d2048_k4",
+      "label": "HDC (D=2048, K=4)",
+      "attack_type": "sign_flip",
+      "attacker_ratio": 0.3,
+      "ram_bytes": 22528,
+      "wire_bytes": 1056.0,
+      "energy_nj": 5.161,
+      "energy_mcu_fp32_nj": 154.8288,
+      "energy_ratio_vs_ann": 0.0756,
+      "overall": {
+        "test_benign_mse": 0.16759,
+        "honest_test_mse": 0.16567,
+        "auroc": 0.9412,
+        "tpr": 0.24898,
+        "fpr": 0.023
+      },
+      "honest_accept_rate": 0.1108,
+      "attacker_reject_rate": 0.996,
+      "by_dataset": {
+        "medbiot32_mac": {
+          "auroc": 0.9875,
+          "tpr": 0.0938
+        },
+        "medbiot9": {
+          "auroc": 0.789,
+          "tpr": 0.5921
+        },
+        "nbaiot10_full": {
+          "auroc": 0.8684,
+          "tpr": 0.5489
+        },
+        "nbaiot30_dirichlet_a01": {
+          "auroc": 0.9439,
+          "tpr": 0.3333
+        }
+      },
+      "wall_sec": 8.18
+    }
+  ]
+}

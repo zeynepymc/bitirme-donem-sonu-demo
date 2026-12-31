@@ -292,6 +292,7 @@ def make_handler():
                 "/api/literature-defenses": DEMO_DATA_DIR / "literature_defense_comparison.json",
                 "/api/literature-comp-bandit": DEMO_DATA_DIR / "literature_comp_and_bandit.json",
                 "/api/hetero-schema": DEMO_DATA_DIR / "hetero_schema_shared_core.json",
+                "/api/alt-models": DEMO_DATA_DIR / "snn_hdc_comparison.json",
             }
             if path in extra_json_routes:
                 data = _load_json(extra_json_routes[path])
