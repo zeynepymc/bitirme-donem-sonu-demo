@@ -10,6 +10,7 @@ from .attacks import corrupt_published_weights, select_attackers
 from .compression import ErrorFeedbackCodec, make_shared_mask
 from .defense import DefenseConfig, aggregate_and_validate_round
 from .hetero_data import inject_dirty_training_rows
+from .literature_defenses import aggregate_literature_round
 from .numpy_ae import NumPyAutoencoder, clone_state, create_initial_weights
 from .rng_streams import DATA, rng
 from .transport import BoundedReassemblyBuffer, DEFAULT_REASSEMBLY_CAP_BYTES, MessageFragment, frag_checksum, fragment_payload
@@ -51,6 +52,7 @@ def run_50dev_experiment(
     init_mode: str = "kaiming_uniform",
     reassembly_cap_bytes: int = DEFAULT_REASSEMBLY_CAP_BYTES,
     defense_cfg: Optional[DefenseConfig] = None,
+    defense_method: str = "ours",
     bandit_mode: str = "thompson",
     k_select: int = 6,
     pool_size: int = 15,
@@ -109,6 +111,7 @@ def run_50dev_experiment(
     trusts: List[TrustManager] = []
     bandits: List[BanditSelector] = []
     w_prevs: List[Optional[Dict[str, np.ndarray]]] = [None] * n
+    lit_states: List[dict] = [{} for _ in range(n)]
     train_data: List[np.ndarray] = []
 
     for i, entry in enumerate(manifest):
@@ -234,16 +237,32 @@ def run_50dev_experiment(
             sp_dst = bundle[manifest[dst]["device_id"]]
             w_base = post_states[dst]
             t_map = {s: trusts[dst].score(s) for s, _ in decoded}
-            ok_c, new_w, per_peer, r_sum = aggregate_and_validate_round(
-                w_base=w_base,
-                w_prev_round=w_prevs[dst],
-                incoming_peers=decoded,
-                model_tpl=tpls[dst],
-                accept_val_x=sp_dst["accept_val"],
-                cfg=dcfg,
-                trust_scores=t_map,
-                quarantined=trusts[dst].quarantined_peers(),
-            )
+            if defense_method == "ours":
+                ok_c, new_w, per_peer, r_sum = aggregate_and_validate_round(
+                    w_base=w_base,
+                    w_prev_round=w_prevs[dst],
+                    incoming_peers=decoded,
+                    model_tpl=tpls[dst],
+                    accept_val_x=sp_dst["accept_val"],
+                    cfg=dcfg,
+                    trust_scores=t_map,
+                    quarantined=trusts[dst].quarantined_peers(),
+                )
+            else:
+                ok_c, new_w, per_peer, r_sum = aggregate_literature_round(
+                    method=defense_method,
+                    w_base=w_base,
+                    w_prev_round=w_prevs[dst],
+                    incoming_peers=decoded,
+                    model_tpl=tpls[dst],
+                    accept_val_x=sp_dst["accept_val"],
+                    round_idx=t,
+                    mix_w=dcfg.mix_w,
+                    total_ext_weight=dcfg.total_ext_weight,
+                    clip_tau=dcfg.clip_tau,
+                    rel_tol=dcfg.rel_tol,
+                    lit_state=lit_states[dst],
+                )
             zero_norm_total += int(r_sum["zero_norm_events"])
             if r_sum.get("low_trust_budget_applied"):
                 low_trust_budget_hits_total += 1
@@ -418,6 +437,7 @@ def run_50dev_experiment(
         "n_devices": n,
         "rounds": rounds,
         "wall_sec": round(time.perf_counter() - t0, 3),
+        "defense_method": defense_method,
         "mask_type": mask_type,
         "mask_active_params": mask_meta["active_params"],
         "mask_sha256": mask_meta["mask_sha256"],

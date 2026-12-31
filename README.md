@@ -40,14 +40,16 @@ bitirme-donem-sonu-demo/
 │   └── ...                 # 50 Docker container & analiz betikleri
 ├── docs/
 │   ├── ENTEGRASYON_RAPORU.md
+│   ├── LITERATUR_SAVUNMA_KIYASLAMA_RAPORU.md
 │   ├── demo_data/unified_11step.json
+│   ├── demo_data/literature_defense_comparison.json
 │   ├── MODEL_KARSILASTIRMA_RAPORU.md
 │   ├── FALSE_REJECTION_RAPORU.md
 │   ├── ADAPTIVE_SCHEDULING_RAPORU.md
 │   ├── LINUX_FINAL_RAPORU.md
 │   └── UYUMLULUK_PAKETI.md
-├── presentation_figures/   # Sunum için fig1..fig10 (.png + .svg)
-└── tests/                  # 45 test (30 iot50 + 7 Kerem core + 8 birleşik entegrasyon)
+├── presentation_figures/   # Sunum için fig1..fig11 (.png + .svg)
+└── tests/                  # 57 test (30 iot50 + 7 Kerem core + 8 birleşik + 12 literatür savunma)
 ```
 
 ---
@@ -91,4 +93,4 @@ bash scripts/run_jury_demo.sh
 | **Zeynep** | `iot50/` (sıkıştırma `26,47×`, asimetrik güven/karantina, Byzantine savunma, `aligned_80_jit` uyumu) |
 | **Arhan** | Ağ katmanı, 50 Docker container orkestrasyonu, yayın gecikmesi/paket kaybı ve canlı entegrasyon |
 
-Ayrıntılı entegrasyon ve ölçüm sonuçları için: [docs/ENTEGRASYON_RAPORU.md](docs/ENTEGRASYON_RAPORU.md).
+Ayrıntılı entegrasyon ve ölçüm sonuçları için: [docs/ENTEGRASYON_RAPORU.md](docs/ENTEGRASYON_RAPORU.md) ve [docs/LITERATUR_SAVUNMA_KIYASLAMA_RAPORU.md](docs/LITERATUR_SAVUNMA_KIYASLAMA_RAPORU.md) (`fig11`).

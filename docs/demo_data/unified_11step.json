@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31T13:29:29+0300",
-  "data_mode": "real_nbaiot_medbiot",
+  "generated_at": "2026-12-31T13:40:37+0300",
+  "data_mode": "synthetic",
   "profile": "zeynep_relu_adam_asinh",
   "schema_id": "aligned_80_jit",
   "order_sha256": "210354d0b70be223593708effc315a1f54a4119f78f9d7a13a252a7346b9d10a",
-  "n_devices": 8,
-  "elapsed_sec": 0.484,
+  "n_devices": 6,
+  "elapsed_sec": 0.113,
   "all_passed": true,
   "steps_passed": 11,
   "steps_total": 11,
@@ -19,12 +19,13 @@
         "schema_id": "aligned_80_jit",
         "order_sha256": "210354d0b70be223593708effc315a1f54a4119f78f9d7a13a252a7346b9d10a",
         "rejected_aligned_80_h": true,
-        "n_devices": 8,
-        "data_mode": "real_nbaiot_medbiot",
+        "n_devices": 6,
+        "data_mode": "synthetic",
         "datasets": [
-          "medbiot32_mac",
-          "medbiot9",
-          "nbaiot10_full"
+          "syn_ds_0",
+          "syn_ds_1",
+          "syn_ds_2",
+          "syn_ds_3"
         ]
       }
     },
@@ -35,9 +36,9 @@
       "status": "PASS",
       "metrics": {
         "profile": "zeynep_relu_adam_asinh",
-        "mean_train_loss": 0.27685,
-        "mean_threshold_99": 0.39242,
-        "rx_v0_sha256": "84893757358c0699",
+        "mean_train_loss": 0.20904,
+        "mean_threshold_99": 0.27308,
+        "rx_v0_sha256": "1fa326521d70cc56",
         "mask_active_params": 10000
       }
     },
@@ -51,7 +52,7 @@
         "stream_auroc_pct": 100.0,
         "stream_tpr_pct": 100.0,
         "immutable_replay_duplicate": true,
-        "rx_threshold_99": 0.65905
+        "rx_threshold_99": 0.13824
       }
     },
     {
@@ -93,7 +94,7 @@
       "title": "Kötü Niyetli Güncelleme Enjeksiyonu (Sign-Flip) & Eski Sürüm Testi",
       "status": "PASS",
       "metrics": {
-        "attacker_device_id": "iot_43_medb_torii_light",
+        "attacker_device_id": "syn_05",
         "attack_type": "sign_flip",
         "stale_base_reason": "stale_base_rejected",
         "stale_base_rejected_count": 1,
@@ -121,7 +122,7 @@
       "status": "PASS",
       "metrics": {
         "quarantined_device_indices": [
-          43
+          5
         ],
         "attacker_quarantined": true,
         "quarantine_round": 2,
@@ -144,12 +145,12 @@
       "title": "Trafik Kesildiğinde Bekleme Modu (WAITING, Durum Korunarak)",
       "status": "PASS",
       "metrics": {
-        "device_id": "iot_00_nbai_Danmini_Doorbell",
+        "device_id": "syn_00",
         "status": "WAITING",
         "online_version": 3,
-        "active_state_sha256": "1459cd532f7be60a08400b49b8897931b20d60e9dc599eb554ac3ac8ab4a9443",
+        "active_state_sha256": "e13b2280d5d038eb47cc26735441529cb02556a80e724df64aebc00a5769f5ae",
         "quarantined_peers": [
-          43
+          5
         ]
       }
     },
@@ -162,11 +163,11 @@
         "resumed_state": "ACTIVE",
         "post_resume_confirm": "UPDATED",
         "rollback": {
-          "device_id": "iot_00_nbai_Danmini_Doorbell",
+          "device_id": "syn_00",
           "previous_version": 4,
           "target_version": 0,
           "new_version": 5,
-          "active_state_sha256": "84893757358c06994bb5a8e190aa1e50f752e0efe1db0dd527d4909df743573f",
+          "active_state_sha256": "1fa326521d70cc56f8429041a1aebe578506fabf7040f42179d4c77dd9f4fa96",
           "online_chain_length": 6,
           "frozen_chain_length": 1,
           "chain_valid": true
@@ -197,8 +198,8 @@
     }
   ],
   "rx_node_audit": {
-    "device_id": "iot_00_nbai_Danmini_Doorbell",
-    "dataset": "nbaiot10_full",
+    "device_id": "syn_00",
+    "dataset": "syn_ds_0",
     "schema_id": "aligned_80_jit",
     "order_sha256": "210354d0b70be223593708effc315a1f54a4119f78f9d7a13a252a7346b9d10a",
     "scheduler_state": "ACTIVE",
@@ -217,16 +218,14 @@
     "stale_base_rejected": 1,
     "reassembly_peak_bytes": 2286,
     "quarantined_peers": [
-      43
+      5
     ],
     "trust_scores": {
-      "1": 0.3154,
-      "2": 0.3148,
-      "10": 0.3194,
-      "11": 0.3189,
-      "12": 0.3189,
-      "42": 0.3159,
-      "43": 0.094
+      "1": 0.32,
+      "2": 0.3199,
+      "3": 0.3196,
+      "4": 0.3199,
+      "5": 0.094
     },
     "ledger_status": "UYGUN",
     "ledger_peak_bytes": 399576,

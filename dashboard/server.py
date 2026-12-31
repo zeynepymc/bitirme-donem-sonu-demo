@@ -289,6 +289,7 @@ def make_handler():
                 "/api/false-rejection": DEMO_DATA_DIR / "false_rejection_analysis.json",
                 "/api/load-matrix": DEMO_DATA_DIR / "load_matrix_30.json",
                 "/api/unified-demo": UNIFIED_DEMO_PATH,
+                "/api/literature-defenses": DEMO_DATA_DIR / "literature_defense_comparison.json",
             }
             if path in extra_json_routes:
                 data = _load_json(extra_json_routes[path])
