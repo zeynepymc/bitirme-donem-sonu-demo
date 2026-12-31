@@ -1,0 +1,639 @@
+{
+  "generated_at": "2026-12-31T14:08:55+0300",
+  "n_devices": 32,
+  "datasets": [
+    "nbaiot10_full",
+    "medbiot32_mac",
+    "medbiot9",
+    "ton_iot",
+    "edge_iiotset"
+  ],
+  "core_params": 4744,
+  "wire_bytes_core_ef": 1103,
+  "wall_sec": 20.89,
+  "normal_regime": [
+    {
+      "mode": "local_only",
+      "attack_type": "none",
+      "attacker_ratio": 0.0,
+      "rounds": 8,
+      "n_devices": 32,
+      "core_params": 4744,
+      "wire_bytes_mean": 0.0,
+      "num_frags_1200": 0,
+      "same_schema_accept_rate": null,
+      "cross_schema_accept_rate": null,
+      "attacker_reject_rate": null,
+      "overall": {
+        "test_benign_mse": 0.08149,
+        "honest_test_mse": 0.08149,
+        "auroc": 0.96651,
+        "tpr": 0.68073,
+        "fpr": 0.02306
+      },
+      "by_dataset": {
+        "edge_iiotset": {
+          "n_devices": 6,
+          "input_dim": 38,
+          "test_benign_mse": 0.08399,
+          "honest_test_mse": 0.08399,
+          "auroc": 0.87481,
+          "tpr": 0.55444,
+          "fpr": 0.01012
+        },
+        "medbiot32_mac": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.04961,
+          "honest_test_mse": 0.04961,
+          "auroc": 0.99988,
+          "tpr": 0.9575,
+          "fpr": 0.0015
+        },
+        "medbiot9": {
+          "n_devices": 4,
+          "input_dim": 80,
+          "test_benign_mse": 0.04509,
+          "honest_test_mse": 0.04509,
+          "auroc": 0.99793,
+          "tpr": 0.92333,
+          "fpr": 0.091
+        },
+        "nbaiot10_full": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.1297,
+          "honest_test_mse": 0.1297,
+          "auroc": 0.98258,
+          "tpr": 0.85708,
+          "fpr": 0.024
+        },
+        "ton_iot": {
+          "n_devices": 6,
+          "input_dim": 24,
+          "test_benign_mse": 0.0815,
+          "honest_test_mse": 0.0815,
+          "auroc": 0.97136,
+          "tpr": 0.04111,
+          "fpr": 0.01822
+        }
+      },
+      "wall_sec": 1.7,
+      "tag": "local_only"
+    },
+    {
+      "mode": "same_schema_full_def",
+      "attack_type": "none",
+      "attacker_ratio": 0.0,
+      "rounds": 8,
+      "n_devices": 32,
+      "core_params": 4744,
+      "wire_bytes_mean": 1103.0,
+      "num_frags_1200": 1,
+      "same_schema_accept_rate": 0.125,
+      "cross_schema_accept_rate": null,
+      "attacker_reject_rate": null,
+      "overall": {
+        "test_benign_mse": 0.08098,
+        "honest_test_mse": 0.08098,
+        "auroc": 0.9655,
+        "tpr": 0.67865,
+        "fpr": 0.02344
+      },
+      "by_dataset": {
+        "edge_iiotset": {
+          "n_devices": 6,
+          "input_dim": 38,
+          "test_benign_mse": 0.08445,
+          "honest_test_mse": 0.08445,
+          "auroc": 0.86738,
+          "tpr": 0.53444,
+          "fpr": 0.01215
+        },
+        "medbiot32_mac": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.05049,
+          "honest_test_mse": 0.05049,
+          "auroc": 0.99988,
+          "tpr": 0.9575,
+          "fpr": 0.0015
+        },
+        "medbiot9": {
+          "n_devices": 4,
+          "input_dim": 80,
+          "test_benign_mse": 0.04307,
+          "honest_test_mse": 0.04307,
+          "auroc": 0.9978,
+          "tpr": 0.92,
+          "fpr": 0.09
+        },
+        "nbaiot10_full": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.12679,
+          "honest_test_mse": 0.12679,
+          "auroc": 0.98454,
+          "tpr": 0.86583,
+          "fpr": 0.025
+        },
+        "ton_iot": {
+          "n_devices": 6,
+          "input_dim": 24,
+          "test_benign_mse": 0.08237,
+          "honest_test_mse": 0.08237,
+          "auroc": 0.97088,
+          "tpr": 0.04056,
+          "fpr": 0.01754
+        }
+      },
+      "wall_sec": 2.29,
+      "tag": "same_schema_full_def"
+    },
+    {
+      "mode": "cross_schema_no_def",
+      "attack_type": "none",
+      "attacker_ratio": 0.0,
+      "rounds": 8,
+      "n_devices": 32,
+      "core_params": 4744,
+      "wire_bytes_mean": 1103.0,
+      "num_frags_1200": 1,
+      "same_schema_accept_rate": 1.0,
+      "cross_schema_accept_rate": 1.0,
+      "attacker_reject_rate": null,
+      "overall": {
+        "test_benign_mse": 0.10274,
+        "honest_test_mse": 0.10274,
+        "auroc": 0.96611,
+        "tpr": 0.63781,
+        "fpr": 0.02545
+      },
+      "by_dataset": {
+        "edge_iiotset": {
+          "n_devices": 6,
+          "input_dim": 38,
+          "test_benign_mse": 0.14131,
+          "honest_test_mse": 0.14131,
+          "auroc": 0.86992,
+          "tpr": 0.41111,
+          "fpr": 0.01552
+        },
+        "medbiot32_mac": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.04928,
+          "honest_test_mse": 0.04928,
+          "auroc": 0.99988,
+          "tpr": 0.95875,
+          "fpr": 0.0035
+        },
+        "medbiot9": {
+          "n_devices": 4,
+          "input_dim": 80,
+          "test_benign_mse": 0.0584,
+          "honest_test_mse": 0.0584,
+          "auroc": 0.99675,
+          "tpr": 0.8425,
+          "fpr": 0.098
+        },
+        "nbaiot10_full": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.13375,
+          "honest_test_mse": 0.13375,
+          "auroc": 0.98746,
+          "tpr": 0.83583,
+          "fpr": 0.0245
+        },
+        "ton_iot": {
+          "n_devices": 6,
+          "input_dim": 24,
+          "test_benign_mse": 0.12367,
+          "honest_test_mse": 0.12367,
+          "auroc": 0.96835,
+          "tpr": 0.03611,
+          "fpr": 0.01754
+        }
+      },
+      "wall_sec": 2.21,
+      "tag": "cross_schema_no_def"
+    },
+    {
+      "mode": "cross_schema_full_def",
+      "attack_type": "none",
+      "attacker_ratio": 0.0,
+      "rounds": 8,
+      "n_devices": 32,
+      "core_params": 4744,
+      "wire_bytes_mean": 1103.0,
+      "num_frags_1200": 1,
+      "same_schema_accept_rate": 0.1287,
+      "cross_schema_accept_rate": 0.1218,
+      "attacker_reject_rate": null,
+      "overall": {
+        "test_benign_mse": 0.08127,
+        "honest_test_mse": 0.08127,
+        "auroc": 0.96482,
+        "tpr": 0.67542,
+        "fpr": 0.02419
+      },
+      "by_dataset": {
+        "edge_iiotset": {
+          "n_devices": 6,
+          "input_dim": 38,
+          "test_benign_mse": 0.08638,
+          "honest_test_mse": 0.08638,
+          "auroc": 0.86496,
+          "tpr": 0.53389,
+          "fpr": 0.01147
+        },
+        "medbiot32_mac": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.05174,
+          "honest_test_mse": 0.05174,
+          "auroc": 0.99989,
+          "tpr": 0.9575,
+          "fpr": 0.002
+        },
+        "medbiot9": {
+          "n_devices": 4,
+          "input_dim": 80,
+          "test_benign_mse": 0.04389,
+          "honest_test_mse": 0.04389,
+          "auroc": 0.99784,
+          "tpr": 0.92,
+          "fpr": 0.09
+        },
+        "nbaiot10_full": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.1268,
+          "honest_test_mse": 0.1268,
+          "auroc": 0.98307,
+          "tpr": 0.8525,
+          "fpr": 0.028
+        },
+        "ton_iot": {
+          "n_devices": 6,
+          "input_dim": 24,
+          "test_benign_mse": 0.07974,
+          "honest_test_mse": 0.07974,
+          "auroc": 0.97157,
+          "tpr": 0.04167,
+          "fpr": 0.01754
+        }
+      },
+      "wall_sec": 2.32,
+      "tag": "cross_schema_full_def"
+    },
+    {
+      "mode": "cross_schema_no_def",
+      "attack_type": "sign_flip",
+      "attacker_ratio": 0.3,
+      "rounds": 8,
+      "n_devices": 32,
+      "core_params": 4744,
+      "wire_bytes_mean": 1103.0,
+      "num_frags_1200": 1,
+      "same_schema_accept_rate": 1.0,
+      "cross_schema_accept_rate": 1.0,
+      "attacker_reject_rate": 0.0,
+      "overall": {
+        "test_benign_mse": 0.16228,
+        "honest_test_mse": 0.15161,
+        "auroc": 0.95599,
+        "tpr": 0.61979,
+        "fpr": 0.02683
+      },
+      "by_dataset": {
+        "edge_iiotset": {
+          "n_devices": 6,
+          "input_dim": 38,
+          "test_benign_mse": 0.23917,
+          "honest_test_mse": 0.23917,
+          "auroc": 0.84095,
+          "tpr": 0.25167,
+          "fpr": 0.01484
+        },
+        "medbiot32_mac": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.0671,
+          "honest_test_mse": 0.03097,
+          "auroc": 0.99989,
+          "tpr": 0.96125,
+          "fpr": 0.002
+        },
+        "medbiot9": {
+          "n_devices": 4,
+          "input_dim": 80,
+          "test_benign_mse": 0.15246,
+          "honest_test_mse": 0.12856,
+          "auroc": 0.99686,
+          "tpr": 0.82167,
+          "fpr": 0.11
+        },
+        "nbaiot10_full": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.17375,
+          "honest_test_mse": 0.12311,
+          "auroc": 0.9872,
+          "tpr": 0.89125,
+          "fpr": 0.0235
+        },
+        "ton_iot": {
+          "n_devices": 6,
+          "input_dim": 24,
+          "test_benign_mse": 0.20357,
+          "honest_test_mse": 0.2003,
+          "auroc": 0.94365,
+          "tpr": 0.03611,
+          "fpr": 0.02092
+        }
+      },
+      "wall_sec": 2.25,
+      "tag": "cross_schema_no_def_sf30"
+    },
+    {
+      "mode": "cross_schema_full_def",
+      "attack_type": "sign_flip",
+      "attacker_ratio": 0.3,
+      "rounds": 8,
+      "n_devices": 32,
+      "core_params": 4744,
+      "wire_bytes_mean": 1103.0,
+      "num_frags_1200": 1,
+      "same_schema_accept_rate": 0.1259,
+      "cross_schema_accept_rate": 0.1273,
+      "attacker_reject_rate": 0.8945,
+      "overall": {
+        "test_benign_mse": 0.08225,
+        "honest_test_mse": 0.06825,
+        "auroc": 0.96505,
+        "tpr": 0.67094,
+        "fpr": 0.02532
+      },
+      "by_dataset": {
+        "edge_iiotset": {
+          "n_devices": 6,
+          "input_dim": 38,
+          "test_benign_mse": 0.08312,
+          "honest_test_mse": 0.08312,
+          "auroc": 0.86901,
+          "tpr": 0.52611,
+          "fpr": 0.0135
+        },
+        "medbiot32_mac": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.05121,
+          "honest_test_mse": 0.01294,
+          "auroc": 0.99989,
+          "tpr": 0.9575,
+          "fpr": 0.0015
+        },
+        "medbiot9": {
+          "n_devices": 4,
+          "input_dim": 80,
+          "test_benign_mse": 0.04367,
+          "honest_test_mse": 0.06062,
+          "auroc": 0.99776,
+          "tpr": 0.9,
+          "fpr": 0.091
+        },
+        "nbaiot10_full": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.1303,
+          "honest_test_mse": 0.09176,
+          "auroc": 0.98198,
+          "tpr": 0.85375,
+          "fpr": 0.0305
+        },
+        "ton_iot": {
+          "n_devices": 6,
+          "input_dim": 24,
+          "test_benign_mse": 0.08443,
+          "honest_test_mse": 0.08374,
+          "auroc": 0.97025,
+          "tpr": 0.03722,
+          "fpr": 0.01822
+        }
+      },
+      "wall_sec": 2.36,
+      "tag": "cross_schema_full_def_sf30"
+    }
+  ],
+  "scarce_regime": [
+    {
+      "mode": "local_only",
+      "attack_type": "none",
+      "attacker_ratio": 0.0,
+      "rounds": 8,
+      "n_devices": 32,
+      "core_params": 4744,
+      "wire_bytes_mean": 0.0,
+      "num_frags_1200": 0,
+      "same_schema_accept_rate": null,
+      "cross_schema_accept_rate": null,
+      "attacker_reject_rate": null,
+      "overall": {
+        "test_benign_mse": 0.34419,
+        "honest_test_mse": 0.34419,
+        "auroc": 0.91133,
+        "tpr": 0.65354,
+        "fpr": 0.02875
+      },
+      "by_dataset": {
+        "edge_iiotset": {
+          "n_devices": 6,
+          "input_dim": 38,
+          "test_benign_mse": 0.19107,
+          "honest_test_mse": 0.19107,
+          "auroc": 0.89761,
+          "tpr": 0.62278,
+          "fpr": 0.01366
+        },
+        "medbiot32_mac": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.12473,
+          "honest_test_mse": 0.12473,
+          "auroc": 0.99988,
+          "tpr": 0.95542,
+          "fpr": 0.0015
+        },
+        "medbiot9": {
+          "n_devices": 4,
+          "input_dim": 80,
+          "test_benign_mse": 0.48399,
+          "honest_test_mse": 0.48399,
+          "auroc": 0.81622,
+          "tpr": 0.75,
+          "fpr": 0.112
+        },
+        "nbaiot10_full": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.46404,
+          "honest_test_mse": 0.46404,
+          "auroc": 0.9114,
+          "tpr": 0.79875,
+          "fpr": 0.037
+        },
+        "ton_iot": {
+          "n_devices": 6,
+          "input_dim": 24,
+          "test_benign_mse": 0.53694,
+          "honest_test_mse": 0.53694,
+          "auroc": 0.8703,
+          "tpr": 0.02389,
+          "fpr": 0.01366
+        }
+      },
+      "wall_sec": 0.47,
+      "tag": "local_only_scarce"
+    },
+    {
+      "mode": "same_schema_full_def",
+      "attack_type": "none",
+      "attacker_ratio": 0.0,
+      "rounds": 8,
+      "n_devices": 32,
+      "core_params": 4744,
+      "wire_bytes_mean": 1103.0,
+      "num_frags_1200": 1,
+      "same_schema_accept_rate": 0.125,
+      "cross_schema_accept_rate": null,
+      "attacker_reject_rate": null,
+      "overall": {
+        "test_benign_mse": 0.34514,
+        "honest_test_mse": 0.34514,
+        "auroc": 0.91129,
+        "tpr": 0.65365,
+        "fpr": 0.02892
+      },
+      "by_dataset": {
+        "edge_iiotset": {
+          "n_devices": 6,
+          "input_dim": 38,
+          "test_benign_mse": 0.19236,
+          "honest_test_mse": 0.19236,
+          "auroc": 0.89731,
+          "tpr": 0.62278,
+          "fpr": 0.01457
+        },
+        "medbiot32_mac": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.12562,
+          "honest_test_mse": 0.12562,
+          "auroc": 0.99988,
+          "tpr": 0.95542,
+          "fpr": 0.0015
+        },
+        "medbiot9": {
+          "n_devices": 4,
+          "input_dim": 80,
+          "test_benign_mse": 0.48461,
+          "honest_test_mse": 0.48461,
+          "auroc": 0.81524,
+          "tpr": 0.75,
+          "fpr": 0.112
+        },
+        "nbaiot10_full": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.46314,
+          "honest_test_mse": 0.46314,
+          "auroc": 0.91196,
+          "tpr": 0.79875,
+          "fpr": 0.037
+        },
+        "ton_iot": {
+          "n_devices": 6,
+          "input_dim": 24,
+          "test_benign_mse": 0.54031,
+          "honest_test_mse": 0.54031,
+          "auroc": 0.8703,
+          "tpr": 0.02444,
+          "fpr": 0.01366
+        }
+      },
+      "wall_sec": 0.99,
+      "tag": "same_schema_full_def_scarce"
+    },
+    {
+      "mode": "cross_schema_full_def",
+      "attack_type": "none",
+      "attacker_ratio": 0.0,
+      "rounds": 8,
+      "n_devices": 32,
+      "core_params": 4744,
+      "wire_bytes_mean": 1103.0,
+      "num_frags_1200": 1,
+      "same_schema_accept_rate": 0.1267,
+      "cross_schema_accept_rate": 0.1235,
+      "attacker_reject_rate": null,
+      "overall": {
+        "test_benign_mse": 0.34525,
+        "honest_test_mse": 0.34525,
+        "auroc": 0.91128,
+        "tpr": 0.65365,
+        "fpr": 0.02904
+      },
+      "by_dataset": {
+        "edge_iiotset": {
+          "n_devices": 6,
+          "input_dim": 38,
+          "test_benign_mse": 0.1925,
+          "honest_test_mse": 0.1925,
+          "auroc": 0.89733,
+          "tpr": 0.62278,
+          "fpr": 0.01457
+        },
+        "medbiot32_mac": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.12561,
+          "honest_test_mse": 0.12561,
+          "auroc": 0.99988,
+          "tpr": 0.95542,
+          "fpr": 0.0015
+        },
+        "medbiot9": {
+          "n_devices": 4,
+          "input_dim": 80,
+          "test_benign_mse": 0.48481,
+          "honest_test_mse": 0.48481,
+          "auroc": 0.81521,
+          "tpr": 0.75,
+          "fpr": 0.113
+        },
+        "nbaiot10_full": {
+          "n_devices": 8,
+          "input_dim": 80,
+          "test_benign_mse": 0.46325,
+          "honest_test_mse": 0.46325,
+          "auroc": 0.91193,
+          "tpr": 0.79875,
+          "fpr": 0.037
+        },
+        "ton_iot": {
+          "n_devices": 6,
+          "input_dim": 24,
+          "test_benign_mse": 0.5405,
+          "honest_test_mse": 0.5405,
+          "auroc": 0.8703,
+          "tpr": 0.02444,
+          "fpr": 0.01366
+        }
+      },
+      "wall_sec": 1.01,
+      "tag": "cross_schema_full_def_scarce"
+    }
+  ]
+}

@@ -42,16 +42,18 @@ bitirme-donem-sonu-demo/
 │   ├── ENTEGRASYON_RAPORU.md
 │   ├── LITERATUR_SAVUNMA_KIYASLAMA_RAPORU.md
 │   ├── LITERATUR_SIKISTIRMA_VE_SECIM_RAPORU.md
+│   ├── HETEROJEN_GIRDI_ORTAK_CEKIRDEK_RAPORU.md
 │   ├── demo_data/unified_11step.json
 │   ├── demo_data/literature_defense_comparison.json
 │   ├── demo_data/literature_comp_and_bandit.json
+│   ├── demo_data/hetero_schema_shared_core.json
 │   ├── MODEL_KARSILASTIRMA_RAPORU.md
 │   ├── FALSE_REJECTION_RAPORU.md
 │   ├── ADAPTIVE_SCHEDULING_RAPORU.md
 │   ├── LINUX_FINAL_RAPORU.md
 │   └── UYUMLULUK_PAKETI.md
-├── presentation_figures/   # Sunum için fig1..fig12 (.png + .svg)
-└── tests/                  # 70 test (30 iot50 + 7 Kerem core + 8 birleşik + 12 savunma + 13 sıkıştırma/seçim)
+├── presentation_figures/   # Sunum için fig1..fig13 (.png + .svg)
+└── tests/                  # 79 test (30 iot50 + 7 Kerem core + 8 birleşik + 12 savunma + 13 sıkıştırma/seçim + 8 heterojen şema)
 ```
 
 ---
