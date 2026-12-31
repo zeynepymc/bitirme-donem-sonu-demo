@@ -44,18 +44,20 @@ bitirme-donem-sonu-demo/
 │   ├── LITERATUR_SIKISTIRMA_VE_SECIM_RAPORU.md
 │   ├── HETEROJEN_GIRDI_ORTAK_CEKIRDEK_RAPORU.md
 │   ├── ALTERNATIF_MODELLER_SNN_HDC_RAPORU.md
+│   ├── FEDAVG_FEDMEDIAN_VE_SIFIR_GUN_RAPORU.md
 │   ├── demo_data/unified_11step.json
 │   ├── demo_data/literature_defense_comparison.json
 │   ├── demo_data/literature_comp_and_bandit.json
 │   ├── demo_data/hetero_schema_shared_core.json
 │   ├── demo_data/snn_hdc_comparison.json
+│   ├── demo_data/fed_and_zeroday.json
 │   ├── MODEL_KARSILASTIRMA_RAPORU.md
 │   ├── FALSE_REJECTION_RAPORU.md
 │   ├── ADAPTIVE_SCHEDULING_RAPORU.md
 │   ├── LINUX_FINAL_RAPORU.md
 │   └── UYUMLULUK_PAKETI.md
-├── presentation_figures/   # Sunum için fig1..fig14 (.png + .svg)
-└── tests/                  # 84 test (30 iot50 + 7 Kerem + 8 birleşik + 12 savunma + 13 sıkıştırma/seçim + 8 heterojen şema + 5 SNN/HDC)
+├── presentation_figures/   # Sunum için fig1..fig15 (.png + .svg)
+└── tests/                  # 89 test (30 iot50 + 7 Kerem + 8 birleşik + 12 savunma + 13 sıkıştırma/seçim + 8 heterojen şema + 5 SNN/HDC + 5 Fed/Sıfır-Gün)
 ```
 
 ---
