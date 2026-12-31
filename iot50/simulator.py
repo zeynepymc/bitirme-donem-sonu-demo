@@ -10,6 +10,7 @@ from .attacks import corrupt_published_weights, select_attackers
 from .compression import ErrorFeedbackCodec, make_shared_mask
 from .defense import DefenseConfig, aggregate_and_validate_round
 from .hetero_data import inject_dirty_training_rows
+from .literature_codecs import make_codec
 from .literature_defenses import aggregate_literature_round
 from .numpy_ae import NumPyAutoencoder, clone_state, create_initial_weights
 from .rng_streams import DATA, rng
@@ -46,6 +47,7 @@ def run_50dev_experiment(
     topk_ratio: float = 0.10,
     dense_fp32: bool = False,
     error_feedback: bool = True,
+    codec_type: str = "ours",
     optimizer: str = "adam",
     lr: float = 1e-3,
     activation: str = "relu",
@@ -123,7 +125,14 @@ def run_50dev_experiment(
         tpl.set_mask(mask)
         aes.append(ae)
         tpls.append(tpl)
-        codecs.append(ErrorFeedbackCodec(mask, topk_ratio=topk_ratio, error_feedback=error_feedback, dense_fp32=dense_fp32))
+        codecs.append(make_codec(
+            codec_type,
+            mask,
+            topk_ratio=topk_ratio,
+            error_feedback=error_feedback,
+            dense_fp32=dense_fp32,
+            device_idx=i,
+        ))
         bufs.append(BoundedReassemblyBuffer(ttl_us=250_000, max_bytes=reassembly_cap_bytes))
         trusts.append(TrustManager(
             quarantine_enter=quarantine_enter,
@@ -146,6 +155,7 @@ def run_50dev_experiment(
     zero_norm_total = 0
     trim_k_list: List[int] = []
     honest_acc = honest_tot = atk_rej = atk_tot = 0
+    sel_tot = sel_atk = sel_post_tot = sel_post_atk = 0
     comb_acc = comb_rej = 0
     drift_alerts_total = drift_alerts_atk = drift_alerts_hon = 0
     low_trust_budget_hits_total = 0
@@ -209,6 +219,12 @@ def run_50dev_experiment(
             active_adj = [e for e in adj if int(e["src"]) in active_set]
             cands = [int(e["src"]) for e in active_adj]
             chosen = set(bandits[dst].select(cands, round_idx=t))
+            # Post-hoc telemetry only (SRS-ICI-02: never fed back into selector/defense)
+            sel_tot += len(chosen)
+            sel_atk += sum(1 for cs in chosen if cs in atk_idxs)
+            if t >= int(sleeper_activate_round):
+                sel_post_tot += len(chosen)
+                sel_post_atk += sum(1 for cs in chosen if cs in atk_idxs)
             decoded: List[tuple[int, Dict[str, np.ndarray]]] = []
             for e in active_adj:
                 src = int(e["src"])
@@ -438,6 +454,10 @@ def run_50dev_experiment(
         "rounds": rounds,
         "wall_sec": round(time.perf_counter() - t0, 3),
         "defense_method": defense_method,
+        "codec_type": codec_type,
+        "bandit_mode": bandit_mode,
+        "attacker_select_share": round(sel_atk / max(sel_tot, 1), 4) if sel_tot else 0.0,
+        "attacker_select_share_post_sleeper": round(sel_post_atk / max(sel_post_tot, 1), 4) if sel_post_tot else 0.0,
         "mask_type": mask_type,
         "mask_active_params": mask_meta["active_params"],
         "mask_sha256": mask_meta["mask_sha256"],

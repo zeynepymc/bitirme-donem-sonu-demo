@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31T13:40:37+0300",
+  "generated_at": "2026-12-31T13:53:40+0300",
   "data_mode": "synthetic",
   "profile": "zeynep_relu_adam_asinh",
   "schema_id": "aligned_80_jit",
   "order_sha256": "210354d0b70be223593708effc315a1f54a4119f78f9d7a13a252a7346b9d10a",
   "n_devices": 6,
-  "elapsed_sec": 0.113,
+  "elapsed_sec": 0.11,
   "all_passed": true,
   "steps_passed": 11,
   "steps_total": 11,

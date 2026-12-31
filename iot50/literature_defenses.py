@@ -25,6 +25,7 @@ LITERATURE_METHODS: Tuple[str, ...] = (
     "balance",
     "clipped_gossip",
     "ubar",
+    "fedmse",
 )
 
 
@@ -380,6 +381,31 @@ def aggregate_literature_round(
             kept_vecs.append(vecs[best_i])
         if kept_vecs:
             agg_delta = np.mean(np.stack(kept_vecs, axis=0), axis=0).astype(np.float32)
+
+    elif m_name == "fedmse":
+        # V. T. Nguyen & Beuran (2025) MSEAvg: inverse-MSE^2 weighting on local normal validation set
+        model_tpl.load_state(w_base)
+        l_base = model_tpl.mse_loss(accept_val_x)
+        inv_w = np.zeros(m, dtype=np.float64)
+        for i in range(m):
+            w_cand = unflatten_state(base_flat + float(mix_w) * vecs[i], w_base, keys)
+            model_tpl.load_state(w_cand)
+            l_i = model_tpl.mse_loss(accept_val_x)
+            if math.isfinite(l_i):
+                rd_i = (l_i - l_base) / max(l_base, 1e-8)
+                rel_deltas[i] = round(float(rd_i), 6)
+                inv_w[i] = 1.0 / (max(l_i, 1e-6) ** 2)
+                evidences[i] = continuous_evidence(rd_i, rel_tol)
+                accepted_mask[i] = True
+                reasons[i] = "fedmse_weighted"
+            else:
+                inv_w[i] = 0.0
+                evidences[i] = 0.0
+                reasons[i] = "fedmse_nonfinite"
+        w_sum = float(np.sum(inv_w))
+        if w_sum > 1e-12:
+            wn = (inv_w / w_sum).astype(np.float32)
+            agg_delta = np.sum(vecs * wn[:, None], axis=0).astype(np.float32)
 
     for i, s in enumerate(valid_srcs):
         per_peer.append({

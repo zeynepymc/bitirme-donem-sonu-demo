@@ -119,10 +119,27 @@ class TrustManager:
 
 
 class BanditSelector:
-    """Neighbor selector with candidate pool (10-15), 1-2 exploration slots, and UCB / Thompson rewards.
+    """Neighbor selector with candidate pool (10-15), 1-2 exploration slots, and literature modes.
 
-    Reward updates ONLY from accepted updates (never from raw network deliveries).
+    Supported modes:
+    - `random`: uniform random selection from pool.
+    - `ucb`: Auer et al. (2002) UCB1 (reward from accepted updates only).
+    - `thompson`: Russo et al. (2018) Beta-Bernoulli Thompson Sampling.
+    - `discounted_ucb`: Garivier & Moulines (2011) Discounted-UCB for non-stationary peers.
+    - `sw_ucb`: Garivier & Moulines (2011) Sliding-Window UCB for non-stationary peers.
+    - `pens`: Onoszko et al. (2021) EMA local-validation compatibility score.
+    - `thompson_discounted`: Discounted Beta posterior Thompson Sampling.
     """
+
+    SUPPORTED_MODES = (
+        "random",
+        "ucb",
+        "thompson",
+        "discounted_ucb",
+        "sw_ucb",
+        "pens",
+        "thompson_discounted",
+    )
 
     def __init__(
         self,
@@ -132,8 +149,10 @@ class BanditSelector:
         k_select: int = 6,
         n_explore: int = 2,
         select_seed: int = 400,
+        discount_gamma: float = 0.70,
+        sw_window: int = 4,
     ):
-        if mode not in ("random", "ucb", "thompson"):
+        if mode not in self.SUPPORTED_MODES:
             raise ValueError(f"Unsupported bandit mode: {mode}")
         self.device_idx = int(device_idx)
         self.mode = mode
@@ -141,22 +160,51 @@ class BanditSelector:
         self.k_select = int(k_select)
         self.n_explore = int(n_explore)
         self.select_seed = int(select_seed)
+        self.discount_gamma = float(discount_gamma)
+        self.sw_window = max(1, int(sw_window))
         # Beta(alpha, beta) posteriors + pull/reward counts
         self._pulls: Dict[int, int] = {}
         self._reward_sum: Dict[int, float] = {}
         self._alpha: Dict[int, float] = {}
         self._beta: Dict[int, float] = {}
         self._total_pulls: int = 0
+        # Non-stationary & PENS state
+        self._d_pulls: Dict[int, float] = {}
+        self._d_reward_sum: Dict[int, float] = {}
+        self._sw_hist: Dict[int, List[float]] = {}
+        self._pens_score: Dict[int, float] = {}
+        self._pens_obs: Dict[int, int] = {}
+        self._da: Dict[int, float] = {}
+        self._db: Dict[int, float] = {}
 
     def update_reward(self, peer_idx: int, accepted: bool, evidence: float) -> None:
-        """Record reward ONLY from accepted updates (failed/rejected gives 0 reward)."""
+        """Record reward from accepted updates (PENS also tracks local validation compatibility)."""
         p = int(peer_idx)
-        r = float(np.clip(evidence, 0.0, 1.0)) if accepted else 0.0
+        ev = float(np.clip(evidence, 0.0, 1.0))
+        r = ev if accepted else 0.0
         self._pulls[p] = self._pulls.get(p, 0) + 1
         self._reward_sum[p] = self._reward_sum.get(p, 0.0) + r
         self._alpha[p] = self._alpha.get(p, 1.0) + r
         self._beta[p] = self._beta.get(p, 1.0) + (1.0 - r)
         self._total_pulls += 1
+
+        gam = self.discount_gamma
+        self._d_pulls[p] = gam * self._d_pulls.get(p, 0.0) + 1.0
+        self._d_reward_sum[p] = gam * self._d_reward_sum.get(p, 0.0) + r
+
+        hist = self._sw_hist.setdefault(p, [])
+        hist.append(r)
+        if len(hist) > self.sw_window:
+            del hist[0 : len(hist) - self.sw_window]
+
+        prev_pens = self._pens_score.get(p, 0.5)
+        self._pens_score[p] = 0.65 * prev_pens + 0.35 * ev
+        self._pens_obs[p] = self._pens_obs.get(p, 0) + 1
+
+        da_prev = self._da.get(p, 1.0)
+        db_prev = self._db.get(p, 1.0)
+        self._da[p] = 1.0 + gam * (da_prev - 1.0) + r
+        self._db[p] = 1.0 + gam * (db_prev - 1.0) + (1.0 - r)
 
     def select(self, candidates: Sequence[int], round_idx: int) -> List[int]:
         """Select up to `k_select` peers from reachable candidate pool (size capped at `pool_size`)."""
@@ -182,6 +230,7 @@ class BanditSelector:
 
         # Score pool arms
         t_tot = max(self._total_pulls, 1)
+        d_tot = max(sum(self._d_pulls.values()), 1.0)
         scored: List[Tuple[float, int]] = []
         for p in pool:
             if self.mode == "ucb":
@@ -191,6 +240,29 @@ class BanditSelector:
                 else:
                     mean_r = self._reward_sum.get(p, 0.0) / float(cnt)
                     sc = mean_r + math.sqrt(2.0 * math.log(t_tot + 1.0) / float(cnt))
+            elif self.mode == "discounted_ucb":
+                cnt = self._d_pulls.get(p, 0.0)
+                if cnt <= 1e-6:
+                    sc = float(10.0 + g.uniform(0.0, 1e-3))
+                else:
+                    mean_r = self._d_reward_sum.get(p, 0.0) / cnt
+                    sc = mean_r + math.sqrt(2.0 * math.log(d_tot + 1.0) / cnt)
+            elif self.mode == "sw_ucb":
+                hist = self._sw_hist.get(p, [])
+                if not hist:
+                    sc = float(10.0 + g.uniform(0.0, 1e-3))
+                else:
+                    mean_r = float(np.mean(hist))
+                    sc = mean_r + math.sqrt(2.0 * math.log(min(t_tot, self.sw_window * max(len(pool), 1)) + 1.0) / float(len(hist)))
+            elif self.mode == "pens":
+                if self._pens_obs.get(p, 0) == 0:
+                    sc = float(1.0 + g.uniform(0.0, 1e-3))
+                else:
+                    sc = float(self._pens_score[p])
+            elif self.mode == "thompson_discounted":
+                a = max(self._da.get(p, 1.0), 1e-3)
+                b = max(self._db.get(p, 1.0), 1e-3)
+                sc = float(g.beta(a, b))
             else:  # thompson
                 a = self._alpha.get(p, 1.0)
                 b = self._beta.get(p, 1.0)
